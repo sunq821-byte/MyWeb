@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialHub - 信息流</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- 桌面端顶部导航栏 -->
+  <header class="desktop-header">
+    <div class="header-content">
+      <div class="logo">SocialHub</div>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="index.html" class="active">首页</a></li>
+          <li><a href="profile.html">个人资料</a></li>
+          <li><a href="login.html">登录</a></li>
+        </ul>
+      </nav>
+
+      <div class="user-info">
+        <div class="user-avatar">U</div>
+        <span id="current-user">匿名用户</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端顶部导航栏 -->
+  <header class="mobile-header">
+    <div class="mobile-navbar">
+      <!-- 左侧空间（可用于返回按钮或品牌标识） -->
+      <div class="mobile-nav-left">
+        <button class="back-btn" aria-label="返回">
+          <span>←</span>
+        </button>
+      </div>
+
+      <!-- 中间：网站名称 -->
+      <div class="mobile-nav-center">
+        <h1 class="mobile-logo">SocialHub</h1>
+      </div>
+
+      <!-- 右侧：集成菜单按钮 -->
+      <div class="mobile-nav-right">
+        <button class="menu-toggle" id="mobile-menu-toggle" aria-label="菜单" aria-expanded="false">
+          <span class="menu-icon">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 下拉菜单 -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+      <div class="mobile-menu-content">
+        <nav class="mobile-menu-nav">
+          <a href="index.html" class="mobile-menu-item active">
+            <span class="menu-item-icon">🏠</span>
+            <span>首页</span>
+          </a>
+          <a href="profile.html" class="mobile-menu-item">
+            <span class="menu-item-icon">👤</span>
+            <span>个人资料</span>
+          </a>
+          <a href="login.html" class="mobile-menu-item" id="login-logout-item">
+            <span class="menu-item-icon">🔑</span>
+            <span id="login-logout-text">登录</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 现代网格布局 -->
+  <div class="container">
+
+    <!-- Twitter风格左侧导航栏 -->
+    <aside class="left-sidebar">
+      <!-- 导航菜单 -->
+      <a href="index.html" class="nav-item active">
+        <span style="font-size: 1.5rem;">🏠</span>
+        <span>首页</span>
+      </a>
+
+      <a href="#" class="nav-item">
+        <span style="font-size: 1.5rem;">🔍</span>
+        <span>探索</span>
+      </a>
+
+      <a href="#" class="nav-item">
+        <span style="font-size: 1.5rem;">🔔</span>
+        <span>通知</span>
+      </a>
+
+      <a href="#" class="nav-item">
+        <span style="font-size: 1.5rem;">✉️</span>
+        <span>私信</span>
+      </a>
+
+      <a href="profile.html" class="nav-item">
+        <span style="font-size: 1.5rem;">👤</span>
+        <span>个人资料</span>
+      </a>
+
+      <!-- Twitter风格发布按钮 -->
+      <button class="post-btn" onclick="openTweetModal()">
+        发布
+      </button>
+
+      <!-- 用户信息卡片 -->
+      <div class="user-card">
+        <div class="user-avatar-sm" id="sidebar-avatar">U</div>
+        <div class="user-info-sm">
+          <div class="user-name" id="sidebar-username">匿名用户</div>
+          <div class="user-handle">@anonymous</div>
+        </div>
+      </div>
+
+
+    </aside>
+
+    <!-- 主内容区域 -->
+    <main class="content">
+
+      <!-- Instagram风格发布区域 -->
+      <section class="post-section">
+        <div class="card">
+          <div class="post-header">
+            <div class="post-avatar" id="post-avatar">U</div>
+            <div>
+              <div class="tweet-author" id="post-author">匿名用户</div>
+              <div class="tweet-handle">@anonymous</div>
+            </div>
+          </div>
+
+          <textarea id="post-input" placeholder="分享你的想法..." maxlength="280"></textarea>
+
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md) var(--spacing-lg); border-top: 1px solid var(--border-color);">
+            <div style="display: flex; gap: var(--spacing-md);">
+              <button class="tweet-action" title="添加图片">
+                <span class="action-icon">🖼️</span>
+              </button>
+              <button class="tweet-action" title="添加表情">
+                <span class="action-icon">😊</span>
+              </button>
+              <button class="tweet-action" title="添加位置">
+                <span class="action-icon">📍</span>
+              </button>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+              <span id="char-count" style="color: var(--text-muted); font-size: 0.875rem;">0/280</span>
+              <button id="post-button" class="post-btn"
+                style="margin: 0; width: auto; padding: var(--spacing-sm) var(--spacing-lg);">
+                发布
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instagram风格推文流 -->
+      <section class="tweet-stream">
+        <div id="tweets-container">
+          <!-- 推文将通过 JavaScript 动态生成 -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 右侧边栏 -->
+    <aside class="right-sidebar">
+      <!-- 热门话题区域 -->
+      <div class="trends-section">
+        <h3>热门话题</h3>
+
+        <div class="trend-item">
+          <div class="trend-category">科技 · 趋势</div>
+          <div class="trend-name">#前端开发</div>
+          <div class="trend-stats">15.2K 推文</div>
+        </div>
+
+        <div class="trend-item">
+          <div class="trend-category">编程 · 热门</div>
+          <div class="trend-name">#JavaScript</div>
+          <div class="trend-stats">8.7K 推文</div>
+        </div>
+
+        <div class="trend-item">
+          <div class="trend-category">设计 · 趋势</div>
+          <div class="trend-name">#CSS设计</div>
+          <div class="trend-stats">5.3K 推文</div>
+        </div>
+
+        <div class="trend-item">
+          <div class="trend-category">开发 · 热门</div>
+          <div class="trend-name">#Web开发</div>
+          <div class="trend-stats">12.1K 推文</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>趋势动态</h3>
+        <ul>
+          <li>React 18 新特性</li>
+          <li>Vue 3 性能优化</li>
+          <li>TypeScript 最佳实践</li>
+          <li>Web 性能优化技巧</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>在线用户</h3>
+        <ul>
+          <li>前端开发者</li>
+          <li>UI设计师</li>
+          <li>全栈工程师</li>
+          <li>产品经理</li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Instagram风格移动端底部导航栏 -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-items">
+      <a href="index.html" class="mobile-nav-item active">
+        <span class="mobile-nav-icon">🏠</span>
+        <span>首页</span>
+      </a>
+      <a href="#" class="mobile-nav-item">
+        <span class="mobile-nav-icon">🔍</span>
+        <span>探索</span>
+      </a>
+      <a href="#" class="mobile-nav-item">
+        <span class="mobile-nav-icon">➕</span>
+        <span>发布</span>
+      </a>
+      <a href="#" class="mobile-nav-item">
+        <span class="mobile-nav-icon">🔔</span>
+        <span>通知</span>
+      </a>
+      <a href="profile.html" class="mobile-nav-item">
+        <span class="mobile-nav-icon">👤</span>
+        <span>我</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Twitter风格发布模态框 -->
+  <div id="tweet-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="modal-close" onclick="closeTweetModal()">×</button>
+        <h3 style="margin: 0;">发布推文</h3>
+        <div style="width: 40px;"></div> <!-- 占位保持对称 -->
+      </div>
+
+      <div style="padding: var(--spacing-lg);">
+        <div class="post-header">
+          <div class="post-avatar" id="modal-avatar">U</div>
+          <div>
+            <div class="tweet-author" id="modal-author">匿名用户</div>
+            <div class="tweet-handle">@anonymous</div>
+          </div>
+        </div>
+
+        <textarea id="modal-input" placeholder="有什么新鲜事？" maxlength="280"
+          style="width: 100%; min-height: 120px; border: none; resize: none; font-size: 1.25rem; margin: var(--spacing-md) 0;"></textarea>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; gap: var(--spacing-md);">
+            <button class="tweet-action" title="添加图片">
+              <span class="action-icon">🖼️</span>
+            </button>
+            <button class="tweet-action" title="添加表情">
+              <span class="action-icon">😊</span>
+            </button>
+            <button class="tweet-action" title="添加位置">
+              <span class="action-icon">📍</span>
+            </button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+            <span id="modal-char-count" style="color: var(--text-muted); font-size: 0.875rem;">0/280</span>
+            <button id="modal-post-button" class="post-btn"
+              style="margin: 0; width: auto; padding: var(--spacing-sm) var(--spacing-lg);">
+              发布
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

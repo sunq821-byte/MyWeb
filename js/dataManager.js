@@ -1,0 +1,1 @@
+// 核心：封装所有LocalStorage操作

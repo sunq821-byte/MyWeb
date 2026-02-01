@@ -1,224 +1,172 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SocialHub - 个人资料</title>
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        .profile-container {
-            min-height: 100vh;
-            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
-            padding: var(--spacing-lg);
-        }
-        
-        .profile-header {
-            text-align: center;
-            margin-bottom: var(--spacing-xl);
-        }
-        
-        .profile-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-            font-weight: 700;
-            margin: 0 auto var(--spacing-md);
-            border: 4px solid var(--bg-primary);
-            box-shadow: var(--shadow-lg);
-        }
-        
-        .profile-name {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: var(--spacing-sm);
-        }
-        
-        .profile-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--spacing-lg);
-            margin-bottom: var(--spacing-xl);
-        }
-        
-        .stat-card {
-            background: var(--bg-primary);
-            padding: var(--spacing-lg);
-            border-radius: var(--radius-lg);
-            text-align: center;
-            box-shadow: var(--shadow-md);
-            transition: all var(--transition-fast);
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-        
-        .stat-value {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: var(--spacing-xs);
-        }
-        
-        .stat-label {
-            color: var(--text-muted);
-            font-size: 0.875rem;
-        }
-        
-        .profile-actions {
-            display: flex;
-            gap: var(--spacing-md);
-            justify-content: center;
-            margin-bottom: var(--spacing-xl);
-        }
-        
-        .action-btn {
-            padding: var(--spacing-md) var(--spacing-lg);
-            border: none;
-            border-radius: var(--radius-lg);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all var(--transition-fast);
-        }
-        
-        .primary-btn {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-        }
-        
-        .secondary-btn {
-            background: var(--bg-tertiary);
-            color: var(--text-primary);
-        }
-        
-        .action-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: var(--shadow-md);
-        }
-        
-        .edit-form {
-            background: var(--bg-primary);
-            padding: var(--spacing-xl);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            max-width: 500px;
-            margin: 0 auto;
-        }
-        
-        .form-group {
-            margin-bottom: var(--spacing-lg);
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: var(--spacing-sm);
-            font-weight: 500;
-            color: var(--text-primary);
-        }
-        
-        .form-group input {
-            width: 100%;
-            padding: var(--spacing-md);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            font-size: 1rem;
-            transition: border-color var(--transition-fast);
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-        }
-        
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.1);
-        }
-        
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--spacing-sm);
-            color: var(--primary-color);
-            text-decoration: none;
-            margin-bottom: var(--spacing-lg);
-            font-weight: 500;
-        }
-        
-        .back-link:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="stylesheet" href="css/profile.css">
 </head>
+
 <body>
     <div class="profile-container">
-        <div class="container">
-            <a href="index.html" class="back-link">← 返回首页</a>
-            
+        <a href="index.html" class="back-link">← 返回首页</a>
+
+        <!-- 顶部信息卡片 -->
+        <div class="profile-top-card">
             <div class="profile-header">
-                <div class="profile-avatar" id="profile-avatar">U</div>
-                <h1 class="profile-name" id="profile-name">匿名用户</h1>
-                <p style="color: var(--text-muted);">SocialHub 用户</p>
+                <!-- 左侧：用户头像区域 -->
+                <div class="profile-avatar-section">
+                    <div class="profile-avatar" id="profile-avatar">U</div>
+                    <div class="avatar-status"></div>
+                </div>
+
+                <!-- 中部：用户信息区域 -->
+                <div class="profile-info-section">
+                    <h1 class="profile-name" id="profile-name">匿名用户</h1>
+                    <div>
+                        <span class="profile-badge">SocialHub 用户</span>
+                        <span class="profile-badge" style="background: var(--secondary-color);">创作者</span>
+                    </div>
+                    <p class="profile-bio" id="profile-bio">这个人很懒，还没有写个人简介...</p>
+                </div>
+
+                <!-- 右侧：操作按钮区域 -->
+                <div class="profile-actions-section">
+                    <div class="action-btn-group">
+                        <button class="action-btn primary-btn">关注</button>
+                        <button class="action-btn secondary-btn">私信</button>
+                        <button class="action-btn secondary-btn">···</button>
+                    </div>
+                    <button class="action-btn secondary-btn" onclick="editProfile()">编辑资料</button>
+                </div>
             </div>
-            
-            <div class="profile-stats">
-                <div class="stat-card">
-                    <div class="stat-value" id="tweet-count">0</div>
-                    <div class="stat-label">推文</div>
+        </div>
+
+        <!-- 核心数据指标栏 -->
+        <div class="profile-stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="tweet-count">0</div>
+                <div class="stat-label">动态</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="followers-count">0</div>
+                <div class="stat-label">关注者</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="following-count">0</div>
+                <div class="stat-label">关注中</div>
+            </div>
+        </div>
+
+        <!-- 内容导航选项卡 -->
+        <div class="profile-tabs">
+            <div class="tabs-container">
+                <div class="tab-item active" data-tab="posts">动态</div>
+                <div class="tab-item" data-tab="media">媒体</div>
+                <div class="tab-item" data-tab="likes">喜欢</div>
+                <div class="tab-item" data-tab="tags">标签</div>
+            </div>
+        </div>
+
+        <!-- 内容展示区域 -->
+        <div class="profile-content">
+            <!-- 主内容区域 -->
+            <div class="content-main">
+                <!-- 动态内容区域 -->
+                <div class="content-section" id="content-section">
+                    <div class="content-grid" id="posts-grid">
+                        <!-- 动态内容将通过JavaScript动态生成 -->
+                        <div class="content-card">
+                            <div class="content-overlay">查看详情</div>
+                        </div>
+                        <div class="content-card">
+                            <div class="content-overlay">查看详情</div>
+                        </div>
+                        <div class="content-card">
+                            <div class="content-overlay">查看详情</div>
+                        </div>
+                        <div class="content-card">
+                            <div class="content-overlay">查看详情</div>
+                        </div>
+                        <div class="content-card">
+                            <div class="content-overlay">查看详情</div>
+                        </div>
+                        <div class="content-card">
+                            <div class="content-overlay">查看详情</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="like-count">0</div>
-                    <div class="stat-label">获赞</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="comment-count">0</div>
-                    <div class="stat-label">评论</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="retweet-count">0</div>
-                    <div class="stat-label">转发</div>
+
+                <!-- 编辑资料表单区域 -->
+                <div class="edit-form-container" id="edit-form-container" style="display: none;">
+                    <div class="edit-form" id="edit-form">
+                        <div class="edit-form-header">
+                            <h3>编辑个人资料</h3>
+                            <button class="close-btn" onclick="cancelEdit()">×</button>
+                        </div>
+
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label for="username-input">用户名</label>
+                                <input type="text" id="username-input" placeholder="请输入新用户名" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bio-input">个人简介</label>
+                                <input type="text" id="bio-input" placeholder="介绍一下自己..." maxlength="160">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location-input">所在地</label>
+                                <input type="text" id="location-input" placeholder="请输入所在地">
+                            </div>
+
+                            <div style="display: flex; gap: var(--spacing-md);">
+                                <button type="submit" class="action-btn primary-btn" style="flex: 1;">保存更改</button>
+                                <button type="button" class="action-btn secondary-btn"
+                                    onclick="cancelEdit()">取消</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
-            
-            <div class="profile-actions">
-                <button class="action-btn primary-btn" onclick="editProfile()">编辑资料</button>
-                <button class="action-btn secondary-btn" onclick="logout()">退出登录</button>
-            </div>
-            
-            <div class="edit-form" id="edit-form" style="display: none;">
-                <h3 style="margin-bottom: var(--spacing-lg);">编辑个人资料</h3>
-                
-                <form id="profile-form">
-                    <div class="form-group">
-                        <label for="username-input">用户名</label>
-                        <input type="text" id="username-input" placeholder="请输入新用户名" required>
+
+            <!-- 侧边辅助信息栏 -->
+            <div class="profile-sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">个人资料</h3>
+                    <div class="sidebar-item">
+                        <span>📍</span>
+                        <span id="profile-location">未设置</span>
                     </div>
-                    
-                    <div class="form-group">
-                        <label for="bio-input">个人简介</label>
-                        <input type="text" id="bio-input" placeholder="介绍一下自己..." maxlength="160">
+                    <div class="sidebar-item">
+                        <span>🔗</span>
+                        <span id="profile-website">未设置</span>
                     </div>
-                    
-                    <div class="form-group">
-                        <label for="location-input">所在地</label>
-                        <input type="text" id="location-input" placeholder="请输入所在地">
+                    <div class="sidebar-item">
+                        <span>📅</span>
+                        <span id="profile-join-date">2024年加入</span>
                     </div>
-                    
-                    <div style="display: flex; gap: var(--spacing-md);">
-                        <button type="submit" class="action-btn primary-btn" style="flex: 1;">保存更改</button>
-                        <button type="button" class="action-btn secondary-btn" onclick="cancelEdit()">取消</button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">兴趣标签</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-sm);">
+                        <span
+                            style="background: var(--bg-tertiary); padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">科技</span>
+                        <span
+                            style="background: var(--bg-tertiary); padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">设计</span>
+                        <span
+                            style="background: var(--bg-tertiary); padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">摄影</span>
                     </div>
-                </form>
+                </div>
             </div>
         </div>
     </div>
 
     <script src="js/profile.js"></script>
 </body>
+
 </html>

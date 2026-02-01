@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialHub - 私信</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/messages.css">
+</head>
+
+<body>
+
+  <!-- 移动端顶部导航栏 -->
+  <header class="mobile-header">
+    <div class="mobile-navbar">
+      <!-- 左侧空间（可用于返回按钮或品牌标识） -->
+      <div class="mobile-nav-left">
+        <button class="back-btn" aria-label="返回" onclick="history.back()">
+          <span>←</span>
+        </button>
+      </div>
+
+      <!-- 右侧：集成菜单按钮 -->
+      <div class="mobile-nav-right">
+        <button class="menu-toggle" id="mobile-menu-toggle" aria-label="菜单" aria-expanded="false">
+          <span class="menu-icon">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 下拉菜单 -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+      <div class="mobile-menu-content">
+        <nav class="mobile-menu-nav">
+          <a href="index.html" class="mobile-menu-item">
+            <span class="menu-item-icon">🏠</span>
+            <span>首页</span>
+          </a>
+          <a href="search.html" class="mobile-menu-item">
+            <span class="menu-item-icon">🔍</span>
+            <span>搜索</span>
+          </a>
+          <a href="notifications.html" class="mobile-menu-item">
+            <span class="menu-item-icon">🔔</span>
+            <span>通知</span>
+          </a>
+          <a href="messages.html" class="mobile-menu-item active">
+            <span class="menu-item-icon">✉️</span>
+            <span>私信</span>
+          </a>
+          <a href="login.html" class="mobile-menu-item" id="login-logout-item">
+            <span class="menu-item-icon">🔑</span>
+            <span id="login-logout-text">登录</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 现代网格布局 - 专注于私信内容 -->
+  <div class="container">
+
+    <!-- Twitter风格左侧导航栏 -->
+    <aside class="left-sidebar">
+      <!-- 导航菜单 -->
+      <a href="index.html" class="nav-item">
+        <span style="font-size: 1.5rem;">🏠</span>
+        <span>首页</span>
+      </a>
+
+      <a href="search.html" class="nav-item">
+        <span style="font-size: 1.5rem;">🔍</span>
+        <span>搜索</span>
+      </a>
+
+      <a href="notifications.html" class="nav-item">
+        <span style="font-size: 1.5rem;">🔔</span>
+        <span>通知</span>
+      </a>
+
+      <a href="messages.html" class="nav-item active">
+        <span style="font-size: 1.5rem;">✉️</span>
+        <span>私信</span>
+        <span class="unread-badge" id="nav-messages-badge"></span>
+      </a>
+
+      <!-- Twitter风格发布按钮 -->
+      <button class="post-btn" onclick="openTweetModal()">
+        发布
+      </button>
+
+      <!-- 用户信息卡片 -->
+      <div class="user-card" id="user-info-card" style="cursor: pointer;">
+        <div class="user-avatar-sm" id="sidebar-avatar">U</div>
+        <div class="user-info-sm">
+          <div class="user-name" id="sidebar-username">匿名用户</div>
+          <div class="user-handle">@anonymous</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区域 - 专注的私信界面 -->
+    <main class="content" id="messages-content">
+
+      <!-- 对话列表区域 -->
+      <div class="conversations-container" id="conversations-container">
+
+        <!-- 搜索栏 -->
+        <div class="conversations-search">
+          <input type="text" placeholder="搜索对话..." class="search-input" id="conversation-search">
+        </div>
+
+        <!-- 对话列表 -->
+        <div class="conversations-list" id="conversations-list">
+          <!-- 对话列表将通过JavaScript动态生成 -->
+        </div>
+
+        <!-- 空状态 -->
+        <div class="conversations-empty" id="conversations-empty" style="display: none;">
+          <div class="empty-icon">💬</div>
+          <h2>还没有私信对话</h2>
+          <p>开始与朋友聊天，建立新的联系</p>
+          <button class="new-conversation-btn" id="start-new-conversation">开始新对话</button>
+        </div>
+
+      </div>
+
+      <!-- 对话视图 -->
+      <div class="conversation-view-container" id="conversation-view-container">
+
+        <!-- 对话头部 -->
+        <div class="conversation-header">
+          <button class="back-to-list-btn" id="back-to-list">←</button>
+          <div class="conversation-user-info">
+            <div class="user-avatar">
+              <div class="avatar">张</div>
+              <div class="online-indicator"></div>
+            </div>
+            <div class="user-details">
+              <div class="username">张三</div>
+              <div class="user-status">在线</div>
+            </div>
+          </div>
+          <button class="more-options-btn" id="conversation-options">⋯</button>
+        </div>
+
+        <!-- 消息历史 -->
+        <div class="messages-history" id="messages-history">
+          <!-- 消息将通过JavaScript动态生成 -->
+        </div>
+
+        <!-- 消息输入区域 -->
+        <div class="message-input-area">
+          <div class="input-tools">
+            <button class="tool-btn" title="表情">😊</button>
+            <button class="tool-btn" title="图片">📷</button>
+            <button class="tool-btn" title="文件">📎</button>
+          </div>
+          <div class="input-container">
+            <textarea id="message-input" placeholder="输入消息..." rows="1" maxlength="1000"></textarea>
+            <button class="send-btn" id="send-message" disabled>发送</button>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- 新对话模态框 -->
+  <div class="modal-overlay" id="new-conversation-modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>新对话</h2>
+        <button class="modal-close" id="close-new-conversation">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" placeholder="搜索用户..." class="search-input" id="user-search">
+        <div class="user-list" id="user-list">
+          <!-- 用户列表将通过JavaScript动态生成 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 对话选项菜单 -->
+  <div class="context-menu" id="conversation-context-menu" style="display: none;">
+    <div class="menu-item" data-action="mark-read">标记为已读</div>
+    <div class="menu-item" data-action="delete">删除对话</div>
+    <div class="menu-item" data-action="mute">静音</div>
+  </div>
+
+  <!-- 脚本引入 -->
+  <script src="js/messages.js"></script>
+  <script src="js/messages-ui.js"></script>
+  <script>
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', function () {
+      // 确保消息管理器已创建
+      if (!window.messagesManager) {
+        console.error('消息管理器未正确加载');
+        return;
+      }
+
+      // 确保UI管理器已创建并初始化
+      if (window.messagesUI) {
+        window.messagesUI.init();
+      } else {
+        console.error('UI管理器未正确加载');
+      }
+
+      // 设置移动端菜单
+      setupMobileMenu();
+
+      // 更新用户信息
+      updateUserInfo();
+    });
+
+    function setupMobileMenu() {
+      const menuToggle = document.getElementById('mobile-menu-toggle');
+      const menuOverlay = document.getElementById('mobile-menu-overlay');
+
+      if (menuToggle && menuOverlay) {
+        menuToggle.addEventListener('click', () => {
+          const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+          menuToggle.setAttribute('aria-expanded', !isExpanded);
+          menuOverlay.style.display = isExpanded ? 'none' : 'block';
+        });
+
+        menuOverlay.addEventListener('click', (e) => {
+          if (e.target === menuOverlay) {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuOverlay.style.display = 'none';
+          }
+        });
+      }
+    }
+
+    function updateUserInfo() {
+      const currentUser = localStorage.getItem('currentUser') || '匿名用户';
+      const sidebarAvatar = document.getElementById('sidebar-avatar');
+      const sidebarUsername = document.getElementById('sidebar-username');
+
+      if (sidebarAvatar) {
+        sidebarAvatar.textContent = currentUser.charAt(0).toUpperCase();
+      }
+
+      if (sidebarUsername) {
+        sidebarUsername.textContent = currentUser;
+      }
+    }
+  </script>
+
+</body>
+
+</html>

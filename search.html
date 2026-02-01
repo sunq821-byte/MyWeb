@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialHub - 搜索发现</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/search.css">
+</head>
+
+<body>
+
+  <!-- 移动端顶部导航栏 -->
+  <header class="mobile-header">
+    <div class="mobile-navbar">
+      <!-- 左侧空间（可用于返回按钮或品牌标识） -->
+      <div class="mobile-nav-left">
+        <button class="back-btn" aria-label="返回">
+          <span>←</span>
+        </button>
+      </div>
+
+      <!-- 中间：网站名称 -->
+      <div class="mobile-nav-center">
+        <h1 class="mobile-logo">SocialHub</h1>
+      </div>
+
+      <!-- 右侧：集成菜单按钮 -->
+      <div class="mobile-nav-right">
+        <button class="menu-toggle" id="mobile-menu-toggle" aria-label="菜单" aria-expanded="false">
+          <span class="menu-icon">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 下拉菜单 -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+      <div class="mobile-menu-content">
+        <nav class="mobile-menu-nav">
+          <a href="index.html" class="mobile-menu-item">
+            <span class="menu-item-icon">🏠</span>
+            <span>首页</span>
+          </a>
+          <a href="search.html" class="mobile-menu-item active">
+            <span class="menu-item-icon">🔍</span>
+            <span>搜索</span>
+          </a>
+          <a href="profile.html" class="mobile-menu-item">
+            <span class="menu-item-icon">👤</span>
+            <span>个人资料</span>
+          </a>
+          <a href="login.html" class="mobile-menu-item" id="login-logout-item">
+            <span class="menu-item-icon">🔑</span>
+            <span id="login-logout-text">登录</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 现代网格布局 - 与首页保持一致 -->
+  <div class="container">
+
+    <!-- Twitter风格左侧导航栏 -->
+    <aside class="left-sidebar">
+      <!-- 导航菜单 -->
+      <a href="index.html" class="nav-item">
+        <span style="font-size: 1.5rem;">🏠</span>
+        <span>首页</span>
+      </a>
+
+      <a href="search.html" class="nav-item active">
+        <span style="font-size: 1.5rem;">🔍</span>
+        <span>搜索</span>
+      </a>
+
+      <a href="notifications.html" class="nav-item">
+        <span style="font-size: 1.5rem;">🔔</span>
+        <span>通知</span>
+      </a>
+
+      <a href="#" class="nav-item">
+        <span style="font-size: 1.5rem;">✉️</span>
+        <span>私信</span>
+      </a>
+
+
+
+      <!-- Twitter风格发布按钮 -->
+      <button class="post-btn" onclick="openTweetModal()">
+        发布
+      </button>
+
+      <!-- 用户信息卡片 -->
+      <div class="user-card" id="user-info-card" style="cursor: pointer;">
+        <div class="user-avatar-sm" id="sidebar-avatar">U</div>
+        <div class="user-info-sm">
+          <div class="user-name" id="sidebar-username">匿名用户</div>
+          <div class="user-handle">@anonymous</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区域 - 搜索功能将动态更新此区域 -->
+    <main class="content" id="search-content">
+
+      <!-- 顶部固定搜索栏 -->
+      <div class="search-top-bar">
+        <div class="search-bar-container">
+          <div class="search-input-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" placeholder="搜索你感兴趣的内容..." id="search-input">
+          </div>
+          <button class="cancel-btn" id="cancel-search">取消</button>
+        </div>
+      </div>
+
+      <!-- 优化后的默认搜索界面 -->
+      <section class="search-default-view" id="search-default-view">
+        <!-- 热搜区域 -->
+        <div class="trending-section">
+          <h3 class="section-title">热搜</h3>
+          <div class="trending-tags" id="trending-tags">
+            <button class="trend-tag">#前端开发</button>
+            <button class="trend-tag">#JavaScript</button>
+            <button class="trend-tag">#CSS设计</button>
+            <button class="trend-tag">#Web开发</button>
+            <button class="trend-tag">#React</button>
+            <button class="trend-tag">#Vue</button>
+            <button class="trend-tag">#TypeScript</button>
+            <button class="trend-tag">#NodeJS</button>
+          </div>
+        </div>
+
+        <!-- 搜索历史区域 -->
+        <div class="search-history-section">
+          <div class="history-header">
+            <h3 class="section-title">搜索历史</h3>
+            <button class="clear-history-btn" id="clear-history" aria-label="清除历史记录">
+              <span>🗑️</span>
+            </button>
+          </div>
+          <div class="history-content" id="search-history">
+            <p class="no-history">暂无搜索历史</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 搜索结果区域 -->
+      <section class="search-results-view" id="search-results-view" style="display: none;">
+        <div class="search-results-header">
+          <h2 id="search-results-title">搜索结果</h2>
+          <div class="search-results-count" id="search-results-count"></div>
+        </div>
+        <div class="search-results-container" id="search-results-container">
+          <!-- 搜索结果将动态生成 -->
+        </div>
+        <div class="search-loading" id="search-loading" style="display: none;">
+          <div class="loading-spinner"></div>
+          <span>正在搜索...</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 右侧边栏 -->
+    <aside class="right-sidebar">
+      <!-- 热门话题区域 -->
+      <div class="trends-section">
+        <h3>热门话题</h3>
+
+        <div class="trend-item">
+          <div class="trend-category">科技 · 趋势</div>
+          <div class="trend-name">#前端开发</div>
+          <div class="trend-stats">15.2K 推文</div>
+        </div>
+
+        <div class="trend-item">
+          <div class="trend-category">编程 · 热门</div>
+          <div class="trend-name">#JavaScript</div>
+          <div class="trend-stats">8.7K 推文</div>
+        </div>
+
+        <div class="trend-item">
+          <div class="trend-category">设计 · 趋势</div>
+          <div class="trend-name">#CSS设计</div>
+          <div class="trend-stats">5.3K 推文</div>
+        </div>
+
+        <div class="trend-item">
+          <div class="trend-category">开发 · 热门</div>
+          <div class="trend-name">#Web开发</div>
+          <div class="trend-stats">12.1K 推文</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>趋势动态</h3>
+        <ul>
+          <li>React 18 新特性</li>
+          <li>Vue 3 性能优化</li>
+          <li>TypeScript 最佳实践</li>
+          <li>Web 性能优化技巧</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 移动端底部导航 -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+    <a href="index.html" class="nav-item">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">首页</span>
+    </a>
+    <a href="search.html" class="nav-item active">
+      <span class="nav-icon">🔍</span>
+      <span class="nav-label">搜索</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">我的</span>
+    </a>
+  </nav>
+
+  <script src="js/search.js"></script>
+</body>
+
+</html>

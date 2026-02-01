@@ -15,15 +15,26 @@ class SocialHub {
 
   // 更新用户信息显示
   updateUserInfo() {
-    const userElement = document.getElementById('current-user');
-    const avatarElement = document.querySelector('.user-avatar');
+    // 桌面端顶部导航栏已移除，仅更新侧边栏用户信息
+    const sidebarAvatar = document.getElementById('sidebar-avatar');
+    const sidebarUsername = document.getElementById('sidebar-username');
+    const postAvatar = document.getElementById('post-avatar');
+    const postAuthor = document.getElementById('post-author');
 
-    if (userElement) {
-      userElement.textContent = this.currentUser;
+    if (sidebarAvatar) {
+      sidebarAvatar.textContent = this.currentUser.charAt(0).toUpperCase();
     }
 
-    if (avatarElement) {
-      avatarElement.textContent = this.currentUser.charAt(0).toUpperCase();
+    if (sidebarUsername) {
+      sidebarUsername.textContent = this.currentUser;
+    }
+
+    if (postAvatar) {
+      postAvatar.textContent = this.currentUser.charAt(0).toUpperCase();
+    }
+
+    if (postAuthor) {
+      postAuthor.textContent = this.currentUser;
     }
   }
 
@@ -32,6 +43,7 @@ class SocialHub {
     const postButton = document.getElementById('post-button');
     const postInput = document.getElementById('post-input');
     const charCount = document.getElementById('char-count');
+    const userInfoCard = document.getElementById('user-info-card');
 
     // 发布推文
     postButton.addEventListener('click', () => this.postTweet());
@@ -61,6 +73,13 @@ class SocialHub {
 
     // 自动调整文本域高度
     this.autoResizeTextarea(postInput);
+
+    // 用户信息卡片点击事件
+    if (userInfoCard) {
+      userInfoCard.addEventListener('click', () => {
+        this.navigateToProfile();
+      });
+    }
 
     // 移动端导航事件监听器
     this.setupMobileNavigation();
@@ -183,6 +202,11 @@ class SocialHub {
     }
   }
 
+  // 导航到个人页
+  navigateToProfile() {
+    window.location.href = 'profile.html';
+  }
+
   // 退出登录
   logout() {
     localStorage.removeItem('currentUser');
@@ -277,120 +301,17 @@ class SocialHub {
 
 
     // 发布按钮动画
-    animatePostButton();
-    const button = document.getElementById('post-button');
-    button.style.transform = 'scale(0.95)';
-    button.disabled = true;
-    button.textContent = '发布中...';
+    this.animatePostButton();
 
+    // 延迟发布以展示动画
     setTimeout(() => {
-      button.style.transform = '';
-      button.disabled = false;
-      button.textContent = '发布推文';
+      this.tweets.unshift(tweet); // 添加到数组开头
+      this.saveTweets();
+      this.renderTweets();
+      input.value = '';
+      document.getElementById('char-count').textContent = '0/280';
+      this.showToast('推文发布成功');
     }, 300);
-
-
-    // 渲染推文流 - Instagram风格
-    renderTweets();
-    const container = document.getElementById('tweets-container');
-
-    if (this.tweets.length === 0) {
-      container.innerHTML = `
-        <div class="empty-state">
-          <h3>还没有推文</h3>
-          <p>发布第一条推文开始社交吧！</p>
-        </div>
-      `;
-      return;
-    }
-
-    container.innerHTML = this.tweets.map(tweet => `
-      <div class="tweet-card fade-in" data-tweet-id="${tweet.id}">
-        <div class="tweet-header">
-          <div class="tweet-avatar">${this.currentUser.charAt(0).toUpperCase()}</div>
-          <div class="tweet-info">
-            <div class="tweet-author">${this.currentUser}</div>
-            <div class="tweet-handle">@${this.currentUser.toLowerCase().replace(/\s+/g, '')}</div>
-            <div class="tweet-time">${tweet.timestamp}</div>
-          </div>
-        </div>
-        
-        <div class="tweet-content">${this.formatTweetContent(tweet.content)}</div>
-        
-        ${tweet.image ? `
-          <div class="tweet-media">
-            <img src="${tweet.image}" alt="推文图片" class="tweet-image" onerror="this.style.display='none'">
-          </div>
-        ` : `
-          <div class="tweet-media">
-            <div class="image-placeholder">
-              📷 点击发布按钮添加图片
-            </div>
-          </div>
-        `}
-        
-        <div class="tweet-actions">
-          <button class="tweet-action like-btn ${tweet.liked ? 'liked' : ''}" data-tweet-id="${tweet.id}">
-            <span class="action-icon">${tweet.liked ? '❤️' : '🤍'}</span>
-            <span class="action-count">${tweet.likes}</span>
-          </button>
-          
-          <button class="tweet-action comment-btn" data-tweet-id="${tweet.id}">
-            <span class="action-icon">💬</span>
-            <span class="action-count">${tweet.comments}</span>
-          </button>
-          
-          <button class="tweet-action retweet-btn ${tweet.retweeted ? 'retweeted' : ''}" data-tweet-id="${tweet.id}">
-            <span class="action-icon">🔄</span>
-            <span class="action-count">${tweet.retweets}</span>
-          </button>
-          
-          <button class="tweet-action share-btn" data-tweet-id="${tweet.id}">
-            <span class="action-icon">📤</span>
-          </button>
-        </div>
-      </div>
-    `).join('');
-
-    // 添加推文交互事件
-    this.setupTweetInteractions();
-
-    // 格式化推文内容（支持话题标签和@提及）
-    formatTweetContent(content);
-    return content
-      .replace(/#(\w+)/g, '<span class="hashtag">#$1</span>')
-      .replace(/@(\w+)/g, '<span class="mention">@$1</span>')
-      .replace(/\n/g, '<br>');
-
-
-    // 设置推文交互
-    setupTweetInteractions();
-    // 点赞功能
-    document.querySelectorAll('.like-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const tweetId = parseInt(btn.dataset.tweetId);
-        this.likeTweet(tweetId);
-      });
-    });
-
-    // 评论功能
-    document.querySelectorAll('.comment-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const tweetId = parseInt(btn.dataset.tweetId);
-        this.commentTweet(tweetId);
-      });
-    });
-
-    // 转发功能
-    document.querySelectorAll('.retweet-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const tweetId = parseInt(btn.dataset.tweetId);
-        this.retweet(tweetId);
-      });
-    });
   }
 
   // 点赞推文
@@ -400,7 +321,7 @@ class SocialHub {
       tweet.likes += 1;
       this.saveTweets();
       this.renderTweets();
-      this.showToast('点赞成功', 'success');
+      this.showToast('点赞成功');
     }
   }
 
@@ -413,7 +334,7 @@ class SocialHub {
         tweet.comments += 1;
         this.saveTweets();
         this.renderTweets();
-        this.showToast('评论成功', 'success');
+        this.showToast('评论成功');
       }
     }
   }
@@ -425,52 +346,17 @@ class SocialHub {
       tweet.retweets += 1;
       this.saveTweets();
       this.renderTweets();
-      this.showToast('转发成功', 'success');
+      this.showToast('转发成功');
     }
+  }
 
-
-    // 保存推文到本地存储
-    saveTweets();
+  // 保存推文到本地存储
+  saveTweets() {
     localStorage.setItem('tweets', JSON.stringify(this.tweets));
+  }
 
-
-    // 显示Toast提示
-    showToast(message, type = 'info');
-    // 移除现有的toast
-    const existingToast = document.querySelector('.toast');
-    if (existingToast) {
-      existingToast.remove();
-    }
-
-    const toast = document.createElement('div');
-    toast.className = `toast toast-${type}`;
-    toast.textContent = message;
-
-    // 添加样式
-    toast.style.cssText = `
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background: var(--bg-secondary);
-      color: var(--text-primary);
-      padding: var(--spacing-md) var(--spacing-lg);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-lg);
-      z-index: 10000;
-      animation: slideIn 0.3s ease-out;
-    `;
-
-    document.body.appendChild(toast);
-
-    // 3秒后自动移除
-    setTimeout(() => {
-      toast.style.animation = 'slideOut 0.3s ease-in';
-      setTimeout(() => toast.remove(), 300);
-    }, 3000);
-
-
-    // 加载示例数据
-    loadSampleData();
+  // 加载示例数据
+  loadSampleData() {
     if (this.tweets.length === 0) {
       const sampleTweets = [
         {
@@ -494,43 +380,45 @@ class SocialHub {
       this.tweets = sampleTweets;
       this.saveTweets();
     }
+  }
+}
 
-    // 全局函数 - Twitter风格模态框
-    function openTweetModal() {
-      const modal = document.getElementById('tweet-modal');
-      const modalInput = document.getElementById('modal-input');
-      const modalAvatar = document.getElementById('modal-avatar');
-      const modalAuthor = document.getElementById('modal-author');
+// 全局函数 - Twitter风格模态框
+function openTweetModal() {
+  const modal = document.getElementById('tweet-modal');
+  const modalInput = document.getElementById('modal-input');
+  const modalAvatar = document.getElementById('modal-avatar');
+  const modalAuthor = document.getElementById('modal-author');
 
-      // 更新模态框用户信息
-      const currentUser = localStorage.getItem('currentUser') || '匿名用户';
-      modalAvatar.textContent = currentUser.charAt(0).toUpperCase();
-      modalAuthor.textContent = currentUser;
+  // 更新模态框用户信息
+  const currentUser = localStorage.getItem('currentUser') || '匿名用户';
+  modalAvatar.textContent = currentUser.charAt(0).toUpperCase();
+  modalAuthor.textContent = currentUser;
 
-      // 显示模态框
-      modal.style.display = 'flex';
+  // 显示模态框
+  modal.style.display = 'flex';
 
-      // 聚焦输入框
-      setTimeout(() => {
-        modalInput.focus();
-      }, 300);
-    }
+  // 聚焦输入框
+  setTimeout(() => {
+    modalInput.focus();
+  }, 300);
+}
 
-    function closeTweetModal() {
-      const modal = document.getElementById('tweet-modal');
-      const modalInput = document.getElementById('modal-input');
+function closeTweetModal() {
+  const modal = document.getElementById('tweet-modal');
+  const modalInput = document.getElementById('modal-input');
 
-      // 隐藏模态框
-      modal.style.display = 'none';
+  // 隐藏模态框
+  modal.style.display = 'none';
 
-      // 清空输入
-      modalInput.value = '';
-      document.getElementById('modal-char-count').textContent = '0/280';
-    }
+  // 清空输入
+  modalInput.value = '';
+  document.getElementById('modal-char-count').textContent = '0/280';
+}
 
-    // 添加CSS动画
-    const style = document.createElement('style');
-    style.textContent = `
+// 添加CSS动画
+const mainStyle = document.createElement('style');
+mainStyle.textContent = `
   @keyframes slideIn {
     from {
       transform: translateX(100%);
@@ -612,9 +500,128 @@ class SocialHub {
   }
 `;
 
-    document.head.appendChild(style);
-  }
+document.head.appendChild(mainStyle);
+
+// 全局函数 - Twitter风格模态框
+
+// 全局函数 - Twitter风格模态框
+function openTweetModal() {
+  const modal = document.getElementById('tweet-modal');
+  const modalInput = document.getElementById('modal-input');
+  const modalAvatar = document.getElementById('modal-avatar');
+  const modalAuthor = document.getElementById('modal-author');
+
+  // 更新模态框用户信息
+  const currentUser = localStorage.getItem('currentUser') || '匿名用户';
+  modalAvatar.textContent = currentUser.charAt(0).toUpperCase();
+  modalAuthor.textContent = currentUser;
+
+  // 显示模态框
+  modal.style.display = 'flex';
+
+  // 聚焦输入框
+  setTimeout(() => {
+    modalInput.focus();
+  }, 300);
 }
+
+function closeTweetModal() {
+  const modal = document.getElementById('tweet-modal');
+  const modalInput = document.getElementById('modal-input');
+
+  // 隐藏模态框
+  modal.style.display = 'none';
+
+  // 清空输入
+  modalInput.value = '';
+  document.getElementById('modal-char-count').textContent = '0/280';
+}
+
+// 添加CSS动画
+const modalStyle = document.createElement('style');
+modalStyle.textContent = `
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideOut {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  .empty-state {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-muted);
+  }
+  
+  .empty-state h3 {
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .hashtag, .mention {
+    color: var(--primary-color);
+    font-weight: 500;
+  }
+  
+  .hashtag:hover, .mention:hover {
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  
+  /* 移动端触摸优化 */
+  @media (max-width: 768px) {
+    .tweet-action {
+      padding: var(--spacing-sm);
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    .mobile-nav-item {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    .post-btn {
+      min-height: 44px;
+    }
+  }
+`;
+
+document.head.appendChild(modalStyle);
 
 // 初始化应用
 document.addEventListener('DOMContentLoaded', () => {

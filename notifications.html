@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialHub - 通知中心</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/notifications.css">
+</head>
+
+<body>
+
+  <!-- 移动端顶部导航栏 -->
+  <header class="mobile-header">
+    <div class="mobile-navbar">
+      <!-- 左侧空间（可用于返回按钮或品牌标识） -->
+      <div class="mobile-nav-left">
+        <button class="back-btn" aria-label="返回">
+          <span>←</span>
+        </button>
+      </div>
+
+      <!-- 中间：网站名称 -->
+      <div class="mobile-nav-center">
+        <h1 class="mobile-logo">SocialHub</h1>
+      </div>
+
+      <!-- 右侧：集成菜单按钮 -->
+      <div class="mobile-nav-right">
+        <button class="menu-toggle" id="mobile-menu-toggle" aria-label="菜单" aria-expanded="false">
+          <span class="menu-icon">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 下拉菜单 -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+      <div class="mobile-menu-content">
+        <nav class="mobile-menu-nav">
+          <a href="index.html" class="mobile-menu-item">
+            <span class="menu-item-icon">🏠</span>
+            <span>首页</span>
+          </a>
+          <a href="search.html" class="mobile-menu-item">
+            <span class="menu-item-icon">🔍</span>
+            <span>搜索</span>
+          </a>
+          <a href="notifications.html" class="mobile-menu-item active">
+            <span class="menu-item-icon">🔔</span>
+            <span>通知</span>
+          </a>
+          <a href="login.html" class="mobile-menu-item" id="login-logout-item">
+            <span class="menu-item-icon">🔑</span>
+            <span id="login-logout-text">登录</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 现代网格布局 - 与首页保持一致 -->
+  <div class="container">
+
+    <!-- Twitter风格左侧导航栏 -->
+    <aside class="left-sidebar">
+      <!-- 导航菜单 -->
+      <a href="index.html" class="nav-item">
+        <span style="font-size: 1.5rem;">🏠</span>
+        <span>首页</span>
+      </a>
+
+      <a href="search.html" class="nav-item">
+        <span style="font-size: 1.5rem;">🔍</span>
+        <span>搜索</span>
+      </a>
+
+      <a href="notifications.html" class="nav-item active">
+        <span style="font-size: 1.5rem;">🔔</span>
+        <span>通知</span>
+      </a>
+
+      <a href="#" class="nav-item">
+        <span style="font-size: 1.5rem;">✉️</span>
+        <span>私信</span>
+      </a>
+
+      <!-- Twitter风格发布按钮 -->
+      <button class="post-btn" onclick="openTweetModal()">
+        发布
+      </button>
+
+      <!-- 用户信息卡片 -->
+      <div class="user-card" id="user-info-card" style="cursor: pointer;">
+        <div class="user-avatar-sm" id="sidebar-avatar">U</div>
+        <div class="user-info-sm">
+          <div class="user-name" id="sidebar-username">匿名用户</div>
+          <div class="user-handle">@anonymous</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- 主内容区域 - 通知中心 -->
+    <main class="content" id="notifications-content">
+
+      <!-- 通知中心顶部标题栏 -->
+      <div class="notifications-header">
+        <h1 class="notifications-title">通知</h1>
+        <div class="notifications-actions">
+          <button class="action-btn" id="mark-all-read" title="全部已读">
+            <span class="action-icon">✓</span>
+            <span class="action-text">全部已读</span>
+          </button>
+          <button class="action-btn" id="settings-btn" title="通知设置">
+            <span class="action-icon">⚙️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 通知类型选项卡 -->
+      <div class="notifications-tabs">
+        <div class="tab-container">
+          <button class="tab-item active" data-tab="all">
+            <span>全部</span>
+            <span class="unread-badge" id="all-badge">3</span>
+          </button>
+          <button class="tab-item" data-tab="unread">
+            <span>未读</span>
+            <span class="unread-badge" id="unread-badge">3</span>
+          </button>
+          <button class="tab-item" data-tab="mentions">
+            <span>提及</span>
+            <span class="unread-badge" id="mentions-badge">1</span>
+          </button>
+          <button class="tab-item" data-tab="system">
+            <span>系统</span>
+            <span class="unread-badge" id="system-badge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 通知列表 -->
+      <div class="notifications-list" id="notifications-list">
+
+        <!-- 社交互动通知 -->
+        <div class="notification-item unread" data-type="interaction" data-id="1">
+          <div class="notification-avatar">
+            <div class="avatar">张</div>
+            <div class="unread-indicator"></div>
+          </div>
+          <div class="notification-content">
+            <div class="notification-text">
+              <span class="username">张三</span>
+              <span class="action">点赞了你的推文</span>
+            </div>
+            <div class="notification-preview">今天学习了React 18的新特性，感觉并发渲染真的很强大！</div>
+            <div class="notification-meta">
+              <span class="timestamp">2小时前</span>
+            </div>
+          </div>
+          <div class="notification-thumbnail">
+            <div class="thumbnail">📝</div>
+          </div>
+        </div>
+
+        <!-- 评论通知 -->
+        <div class="notification-item unread" data-type="comment" data-id="2">
+          <div class="notification-avatar">
+            <div class="avatar">李</div>
+            <div class="unread-indicator"></div>
+          </div>
+          <div class="notification-content">
+            <div class="notification-text">
+              <span class="username">李四</span>
+              <span class="action">评论了你的推文</span>
+            </div>
+            <div class="notification-preview">这个功能确实很实用，我也在研究这个特性！</div>
+            <div class="notification-meta">
+              <span class="timestamp">1小时前</span>
+              <button class="reply-btn">回复</button>
+            </div>
+          </div>
+          <div class="notification-thumbnail">
+            <div class="thumbnail">📝</div>
+          </div>
+        </div>
+
+        <!-- 提及通知 -->
+        <div class="notification-item unread" data-type="mention" data-id="3">
+          <div class="notification-avatar">
+            <div class="avatar">王</div>
+            <div class="unread-indicator"></div>
+          </div>
+          <div class="notification-content">
+            <div class="notification-text">
+              <span class="username">王五</span>
+              <span class="action">在推文中提到了你</span>
+            </div>
+            <div class="notification-preview">@匿名用户 你的分享很有帮助，谢谢！</div>
+            <div class="notification-meta">
+              <span class="timestamp">30分钟前</span>
+              <button class="view-btn">查看</button>
+            </div>
+          </div>
+          <div class="notification-thumbnail">
+            <div class="thumbnail">📝</div>
+          </div>
+        </div>
+
+        <!-- 关注通知 -->
+        <div class="notification-item" data-type="follow" data-id="4">
+          <div class="notification-avatar">
+            <div class="avatar">赵</div>
+          </div>
+          <div class="notification-content">
+            <div class="notification-text">
+              <span class="username">赵六</span>
+              <span class="action">关注了你</span>
+            </div>
+            <div class="notification-preview">有2个共同好友</div>
+            <div class="notification-meta">
+              <span class="timestamp">5小时前</span>
+              <button class="follow-back-btn">回关</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 系统通知 -->
+        <div class="notification-item" data-type="system" data-id="5">
+          <div class="notification-avatar">
+            <div class="avatar system">🔔</div>
+          </div>
+          <div class="notification-content">
+            <div class="notification-text">
+              <span class="username">系统通知</span>
+              <span class="action">欢迎使用SocialHub！</span>
+            </div>
+            <div class="notification-preview">开始探索平台功能，与朋友互动吧！</div>
+            <div class="notification-meta">
+              <span class="timestamp">1天前</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 空状态 -->
+      <div class="empty-state" id="empty-state" style="display: none;">
+        <div class="empty-icon">🔔</div>
+        <h3>暂无通知</h3>
+        <p>当有新互动时，你会在这里看到通知</p>
+        <button class="explore-btn" onclick="window.location.href='index.html'">探索首页</button>
+      </div>
+
+      <!-- 加载状态 -->
+      <div class="loading-state" id="loading-state" style="display: none;">
+        <div class="loading-spinner"></div>
+        <span>加载中...</span>
+      </div>
+
+    </main>
+
+    <!-- 右侧边栏 -->
+    <aside class="right-sidebar">
+      <!-- 热门话题区域 -->
+      <div class="trends-section">
+        <h3>热门话题</h3>
+
+        <div class="trend-item">
+          <div class="trend-category">科技 · 趋势</div>
+          <div class="trend-name">#前端开发</div>
+          <div class="trend-stats">15.2K 推文</div>
+        </div>
+
+        <div class="trend-item">
+          <div class="trend-category">编程 · 热门</div>
+          <div class="trend-name">#JavaScript</div>
+          <div class="trend-stats">8.7K 推文</div>
+        </div>
+
+        <div class="trend-item">
+          <div class="trend-category">设计 · 趋势</div>
+          <div class="trend-name">#CSS设计</div>
+          <div class="trend-stats">5.3K 推文</div>
+        </div>
+
+        <div class="trend-item">
+          <div class="trend-category">开发 · 热门</div>
+          <div class="trend-name">#Web开发</div>
+          <div class="trend-stats">12.1K 推文</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>趋势动态</h3>
+        <ul>
+          <li>React 18 新特性</li>
+          <li>Vue 3 性能优化</li>
+          <li>TypeScript 最佳实践</li>
+          <li>Web 性能优化技巧</li>
+        </ul>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- Instagram风格移动端底部导航栏 -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-items">
+      <a href="index.html" class="mobile-nav-item">
+        <span class="mobile-nav-icon">🏠</span>
+        <span>首页</span>
+      </a>
+      <a href="search.html" class="mobile-nav-item">
+        <span class="mobile-nav-icon">🔍</span>
+        <span>搜索</span>
+      </a>
+      <a href="#" class="mobile-nav-item">
+        <span class="mobile-nav-icon">➕</span>
+        <span>发布</span>
+      </a>
+      <a href="notifications.html" class="mobile-nav-item active">
+        <span class="mobile-nav-icon">🔔</span>
+        <span>通知</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="js/messages.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+
+</html>

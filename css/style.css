@@ -3,6 +3,8 @@
   /* 色彩系统 */
   --primary-color: #1DA1F2;
   --primary-hover: #1a91da;
+  --primary-color-light: #E8F5FE;
+  --primary-color-light-hover: #D4E8F9;
   --secondary-color: #794BC4;
   --success-color: #17BF63;
   --danger-color: #E0245E;
@@ -61,12 +63,10 @@ body {
 /* 现代网格布局系统 */
 .container {
   display: grid;
-  grid-template-columns: 275px 1fr 350px;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: 275px 1fr;
+  grid-template-rows: 1fr;
   grid-template-areas:
-    "header header header"
-    "sidebar main aside"
-    "sidebar main aside";
+    "sidebar main";
   gap: var(--spacing-lg);
   min-height: 100vh;
   max-width: 1400px;
@@ -577,17 +577,7 @@ body {
   margin: 0 calc(-1 * var(--spacing-md));
 }
 
-/* 桌面端顶部导航栏 - 现代设计 */
-.desktop-header {
-  grid-area: header;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-color);
-  padding: var(--spacing-md) var(--spacing-lg);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
+
 
 /* 移动端顶部导航栏 */
 .mobile-header {
@@ -744,74 +734,7 @@ body {
   text-align: center;
 }
 
-.header-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 1400px;
-  margin: 0 auto;
-}
 
-.logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.nav-menu {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-lg);
-}
-
-.nav-menu ul {
-  list-style: none;
-  display: flex;
-  gap: var(--spacing-md);
-  margin: 0;
-  padding: 0;
-}
-
-.nav-menu a {
-  color: var(--text-primary);
-  text-decoration: none;
-  font-weight: 500;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
-}
-
-.nav-menu a:hover {
-  background-color: var(--bg-tertiary);
-  color: var(--primary-color);
-}
-
-.nav-menu a.active {
-  background-color: var(--primary-color);
-  color: white;
-}
-
-/* 用户信息区域 */
-.user-info {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
-}
-
-.user-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-weight: 600;
-}
 
 /* Instagram风格移动端底部导航栏 */
 .mobile-nav {
@@ -908,7 +831,7 @@ body {
 /* 响应式设计 */
 @media (max-width: 1200px) {
   .container {
-    grid-template-columns: 250px 1fr 300px;
+    grid-template-columns: 250px 1fr;
     gap: var(--spacing-md);
   }
 }
@@ -954,12 +877,21 @@ body {
     padding: var(--spacing-md);
   }
 
-  /* 移动端隐藏桌面导航，显示移动端导航 */
-  .desktop-header {
+  /* 移动端显示移动端导航 */
+
+  .mobile-header {
+    display: block;
+  }
+
+  .left-sidebar {
     display: none;
   }
 
-  .mobile-header {
+  .right-sidebar {
+    display: none;
+  }
+
+  .mobile-nav {
     display: block;
   }
 

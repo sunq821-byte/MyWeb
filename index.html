@@ -10,25 +10,7 @@
 
 <body>
 
-  <!-- 桌面端顶部导航栏 -->
-  <header class="desktop-header">
-    <div class="header-content">
-      <div class="logo">SocialHub</div>
 
-      <nav class="nav-menu">
-        <ul>
-          <li><a href="index.html" class="active">首页</a></li>
-          <li><a href="profile.html">个人资料</a></li>
-          <li><a href="login.html">登录</a></li>
-        </ul>
-      </nav>
-
-      <div class="user-info">
-        <div class="user-avatar">U</div>
-        <span id="current-user">匿名用户</span>
-      </div>
-    </div>
-  </header>
 
   <!-- 移动端顶部导航栏 -->
   <header class="mobile-header">
@@ -61,10 +43,7 @@
             <span class="menu-item-icon">🏠</span>
             <span>首页</span>
           </a>
-          <a href="profile.html" class="mobile-menu-item">
-            <span class="menu-item-icon">👤</span>
-            <span>个人资料</span>
-          </a>
+
           <a href="login.html" class="mobile-menu-item" id="login-logout-item">
             <span class="menu-item-icon">🔑</span>
             <span id="login-logout-text">登录</span>
@@ -85,25 +64,23 @@
         <span>首页</span>
       </a>
 
-      <a href="#" class="nav-item">
+      <a href="search.html" class="nav-item">
         <span style="font-size: 1.5rem;">🔍</span>
-        <span>探索</span>
+        <span>搜索</span>
       </a>
 
-      <a href="#" class="nav-item">
+      <a href="notifications.html" class="nav-item">
         <span style="font-size: 1.5rem;">🔔</span>
         <span>通知</span>
       </a>
 
-      <a href="#" class="nav-item">
+      <a href="messages.html" class="nav-item">
         <span style="font-size: 1.5rem;">✉️</span>
         <span>私信</span>
+        <span class="unread-badge" id="nav-messages-badge"></span>
       </a>
 
-      <a href="profile.html" class="nav-item">
-        <span style="font-size: 1.5rem;">👤</span>
-        <span>个人资料</span>
-      </a>
+
 
       <!-- Twitter风格发布按钮 -->
       <button class="post-btn" onclick="openTweetModal()">
@@ -111,14 +88,13 @@
       </button>
 
       <!-- 用户信息卡片 -->
-      <div class="user-card">
+      <div class="user-card" id="user-info-card" style="cursor: pointer;">
         <div class="user-avatar-sm" id="sidebar-avatar">U</div>
         <div class="user-info-sm">
           <div class="user-name" id="sidebar-username">匿名用户</div>
           <div class="user-handle">@anonymous</div>
         </div>
       </div>
-
 
     </aside>
 
@@ -213,15 +189,7 @@
         </ul>
       </div>
 
-      <div class="card">
-        <h3>在线用户</h3>
-        <ul>
-          <li>前端开发者</li>
-          <li>UI设计师</li>
-          <li>全栈工程师</li>
-          <li>产品经理</li>
-        </ul>
-      </div>
+
     </aside>
 
   </div>
@@ -235,20 +203,17 @@
       </a>
       <a href="#" class="mobile-nav-item">
         <span class="mobile-nav-icon">🔍</span>
-        <span>探索</span>
+        <span>搜索</span>
       </a>
       <a href="#" class="mobile-nav-item">
         <span class="mobile-nav-icon">➕</span>
         <span>发布</span>
       </a>
-      <a href="#" class="mobile-nav-item">
+      <a href="notifications.html" class="mobile-nav-item">
         <span class="mobile-nav-icon">🔔</span>
         <span>通知</span>
       </a>
-      <a href="profile.html" class="mobile-nav-item">
-        <span class="mobile-nav-icon">👤</span>
-        <span>我</span>
-      </a>
+
     </div>
   </nav>
 
